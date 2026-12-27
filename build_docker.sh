@@ -13,6 +13,9 @@ REVISION="$(git describe --dirty --always --abbrev=40)"
 
 echo "Building version $VERSION..."
 echo "  Revision: $REVISION"
+
+# Stop before tagging a stale image or suggesting a push if Docker fails.
+set -e
 docker build \
   -t tudor:latest \
   --build-arg VERSION="$VERSION" \
